@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfbf7">
+<title>Natura Nisa — Zamansız Bakım Ritüelleri</title>
+<style>
+  :root{
+    --sage:#92A37E; --sage-hover:#7b8f65; --sage-100:#eef1ea; --sage-200:#dfe6d6; --sage-deep:#5c6d4e;
+    --cream:#fdfbf7; --ink:#2a362c; --muted:#6b7264; --line:#e6e4df;
+    --gold:#c4a46a; --sand:#f0ece5;
+    --leaf:22px 6px 22px 6px; --leaf-inv:6px 22px 6px 22px; --leaf-sm:14px 4px 14px 4px;
+    --bar-h:72px;
+    --shadow-soft:0 22px 50px -28px rgba(42,54,44,.44);
+    --shadow-card:0 16px 36px -24px rgba(42,54,44,.30);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --serif:'Playfair Display',ui-serif,'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+    --sans:'Jost',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:var(--sans); font-weight:400; line-height:1.62; letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--serif); font-weight:500; line-height:1.1; letter-spacing:-.012em; margin:0}
+  p{margin:0}
+  a{color:inherit; text-decoration:none}
+  svg{display:block}
+  ul{margin:0; padding:0; list-style:none}
+  :focus-visible{outline:2.5px solid var(--sage-deep); outline-offset:3px; border-radius:4px}
+  ::selection{background:var(--sage-200); color:var(--ink)}
+
+  .eyebrow{
+    font-size:.68rem; letter-spacing:.32em; text-transform:uppercase;
+    font-weight:600; color:var(--sage-deep);
+  }
+  .wrap{width:100%; max-width:1220px; margin:0 auto; padding:0 20px}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+    font-family:var(--sans); font-weight:500; font-size:.95rem; letter-spacing:.02em;
+    padding:15px 30px; border:1.5px solid transparent; cursor:pointer;
+    border-radius:var(--leaf); transition:border-radius .5s var(--ease), transform .35s var(--ease), background .3s, box-shadow .4s, color .3s, border-color .3s;
+    text-align:center; line-height:1.15; min-height:48px;
+  }
+  .btn-primary{background:var(--sage); color:#fff; box-shadow:var(--shadow-card)}
+  .btn-primary:hover{background:var(--sage-hover); border-radius:var(--leaf-inv); transform:translateY(-3px); box-shadow:var(--shadow-soft)}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:rgba(42,54,44,.28)}
+  .btn-ghost:hover{border-radius:var(--leaf-inv); border-color:var(--sage); color:var(--sage-deep)}
+  .btn-cream{background:var(--cream); color:var(--ink); border-color:var(--line)}
+  .btn-cream:hover{border-radius:var(--leaf-inv); background:#fff; transform:translateY(-2px)}
+  .btn-lg{padding:18px 38px; font-size:1.02rem; min-height:54px}
+  .btn-block{width:100%}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:rgba(253,251,247,.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; justify-content:space-between; height:62px}
+  .brand{display:flex; align-items:center; gap:11px; font-family:var(--serif); font-size:1.3rem; font-weight:600; letter-spacing:.01em; line-height:1}
+  .brand small{display:block; font-family:var(--sans); font-size:.54rem; letter-spacing:.38em; text-transform:uppercase; color:var(--muted); font-weight:500; margin-top:3px}
+  .brand-mark{width:36px; height:36px; flex:none; border-radius:50% 40% 50% 40%; background:var(--sage-100); display:grid; place-items:center; color:var(--sage-deep)}
+  .nav-desk{display:none; gap:30px; font-size:.9rem; font-weight:500; color:var(--ink)}
+  .nav-desk a{position:relative; padding:6px 0}
+  .nav-desk a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:1.5px; background:var(--sage); transition:width .35s var(--ease)}
+  .nav-desk a:hover::after{width:100%}
+  .top-actions{display:flex; align-items:center; gap:2px}
+  .icon-btn{position:relative; width:44px; height:44px; border:none; background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; border-radius:12px; transition:background .25s}
+  .icon-btn:hover{background:var(--sage-100)}
+  .icon-btn .badge{position:absolute; top:6px; right:6px; min-width:16px; height:16px; padding:0 4px; background:var(--sage); color:#fff; font-size:.6rem; font-weight:600; border-radius:9px; display:grid; place-items:center; font-family:var(--sans)}
+
+  /* =================================================================
+     RITUAL SCROLLER (mobile hero) — full-viewport scroll-snap panels
+  ================================================================== */
+  .rituals{
+    display:flex; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .rituals::-webkit-scrollbar{display:none}
+  .ritual{
+    flex:0 0 100%; scroll-snap-align:center; scroll-snap-stop:always;
+    min-height:calc(100svh - 62px - var(--bar-h));
+    position:relative; display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .ritual__inner{position:relative; z-index:3; display:flex; flex-direction:column; justify-content:flex-end; flex:1;
+    padding:26px 22px 78px; max-width:560px}
+  .ritual__grad{position:absolute; inset:0; z-index:0}
+  .r1 .ritual__grad{background:
+    radial-gradient(130% 95% at 80% 6%, #f7f4ed 0%, transparent 52%),
+    linear-gradient(168deg, #e9efe2 0%, #d5dfc8 46%, #c1cfae 100%);}
+  .r2 .ritual__grad{background:
+    radial-gradient(120% 85% at 18% 8%, #fcf8f0 0%, transparent 58%),
+    linear-gradient(158deg, #f4eee3 0%, #ece0cf 50%, #ddccb2 100%);}
+  .r3 .ritual__grad{background:
+    radial-gradient(130% 95% at 84% 4%, #eef2ea 0%, transparent 52%),
+    linear-gradient(172deg, #dfe6d6 0%, #b7c6a1 55%, #859a70 100%);}
+  .ritual__art{position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.92}
+  .ritual__count{position:absolute; top:24px; left:22px; z-index:3; font-family:var(--serif); font-size:.92rem; color:var(--ink); opacity:.6; letter-spacing:.02em}
+  .ritual__count b{font-weight:600}
+  .ritual__body .eyebrow{display:block; margin-bottom:16px; font-size:.62rem; letter-spacing:.24em; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+  .ritual h2{font-size:clamp(2.15rem,9vw,3.1rem); line-height:1.06; margin-bottom:16px; text-wrap:balance}
+  .ritual h2 em{font-style:italic; color:var(--sage-deep)}
+  .r3 h2 em{color:#f2f5ec}
+  .ritual__lead{font-size:1rem; line-height:1.6; color:var(--ink); opacity:.86; max-width:36ch; margin-bottom:26px}
+  .r3 .ritual__body, .r3 .ritual__count{color:#f4f6ef}
+  .r3 .ritual__lead{color:#eef1ea; opacity:.95}
+  .r3 .eyebrow{color:#e4ecd6}
+  .ritual__cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .ritual__cta .btn{flex:1 1 auto; min-width:0}
+
+  /* product spot floating in ritual */
+  .spot{
+    position:absolute; z-index:2; width:min(44%,208px); aspect-ratio:3/4;
+    top:11%; right:5%;
+    border-radius:110px 110px 24px 24px;
+    background:linear-gradient(180deg,#fff 0%,#f4f0e8 100%);
+    box-shadow:var(--shadow-soft); display:flex; align-items:flex-end; justify-content:center;
+    padding:14px; border:1px solid rgba(255,255,255,.7);
+  }
+  .spot__bottle{width:44%; height:70%; border-radius:14px 14px 8px 8px; position:relative;
+    background:linear-gradient(180deg,var(--sage-200),var(--sage)); box-shadow:inset 0 -20px 30px -18px rgba(42,54,44,.4)}
+  .spot__bottle::before{content:""; position:absolute; top:-13px; left:50%; transform:translateX(-50%); width:34%; height:14px; background:var(--ink); border-radius:4px 4px 0 0; opacity:.72}
+  .spot__bottle::after{content:""; position:absolute; top:26%; left:12%; right:12%; height:38%; background:rgba(253,251,247,.9); border-radius:4px}
+  .spot__tag{position:absolute; left:-10px; bottom:18px; background:var(--cream); border:1px solid var(--line); border-radius:14px 4px 14px 4px; padding:8px 13px; font-size:.72rem; box-shadow:var(--shadow-card)}
+  .spot__tag span{color:var(--muted); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase}
+  .spot__tag b{display:block; font-family:var(--serif); font-size:.9rem; font-weight:600}
+
+  .scroll-hint{
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%); z-index:4;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:9px 16px; min-height:40px;
+    font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+    color:var(--sage-deep); background:rgba(253,251,247,.72);
+    border:1px solid rgba(42,54,44,.1); border-radius:100px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .r3 .scroll-hint{color:#eef1ea; background:rgba(42,54,44,.28); border-color:rgba(255,255,255,.22)}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  .scroll-hint svg{animation:nudge 1.9s var(--ease) infinite; flex:none}
+
+  .ritual-dots{display:flex; justify-content:center; align-items:center; gap:8px; padding:18px 0 6px}
+  .ritual-dots button{width:8px; height:8px; padding:0; border:none; border-radius:50%; background:var(--sage-200); cursor:pointer; transition:.35s var(--ease)}
+  .ritual-dots button.on{width:24px; border-radius:6px; background:var(--sage)}
+
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--ink); color:#eef1ea; padding:22px 0}
+  .trust-in{display:grid; grid-template-columns:1fr 1fr; gap:20px 16px}
+  .trust-item{display:flex; align-items:flex-start; gap:11px; font-size:.82rem; line-height:1.3}
+  .trust-item svg{flex:none; color:var(--sage-200); margin-top:1px}
+  .trust-item>div{min-width:0}
+  .trust-item b{display:block; font-weight:500; font-size:.84rem; line-height:1.25}
+  .trust-item span{display:block; color:#b6bfab; font-size:.72rem; line-height:1.3; margin-top:2px}
+
+  /* ---------- Section shell ---------- */
+  section{position:relative}
+  .sec{padding:66px 0}
+  .sec-head{margin-bottom:36px; max-width:620px}
+  .sec-head .eyebrow{margin-bottom:12px; display:block}
+  .sec-head h2{font-size:clamp(2rem,6.4vw,2.7rem)}
+  .sec-head p{color:var(--muted); margin-top:12px; font-size:1rem}
+  .flush{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+
+  /* ---------- Categories ---------- */
+  .cats{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .cat{
+    position:relative; overflow:hidden; border-radius:var(--leaf);
+    padding:22px 20px; min-height:190px; display:flex; flex-direction:column; justify-content:space-between;
+    color:var(--ink); border:1px solid var(--line);
+    transition:border-radius .5s var(--ease), transform .4s var(--ease), box-shadow .4s;
+  }
+  .cat:hover{border-radius:var(--leaf-inv); transform:translateY(-4px); box-shadow:var(--shadow-soft)}
+  .cat.c1{background:linear-gradient(155deg,#eef1ea,#dfe6d6)}
+  .cat.c2{background:linear-gradient(155deg,#f4efe6,#ece0cf)}
+  .cat.c3{background:linear-gradient(155deg,#e8ede2,#cdd8bb)}
+  .cat.c4{background:linear-gradient(155deg,#f1ede6,#e5ddcd)}
+  .cat__art{position:absolute; right:-14px; top:-10px; opacity:.5; color:var(--sage-deep)}
+  .cat h3{font-size:1.3rem; position:relative}
+  .cat span{font-size:.82rem; color:var(--muted); position:relative}
+  .cat__go{display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:600; color:var(--sage-deep); letter-spacing:.04em; position:relative}
+  .cat__go svg{transition:transform .35s var(--ease)}
+  .cat:hover .cat__go svg{transform:translateX(5px)}
+
+  /* ---------- Products ---------- */
+  .prod-scroll{display:grid; grid-auto-flow:column; grid-auto-columns:76%; gap:14px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; scrollbar-width:none}
+  .prod-scroll::-webkit-scrollbar{display:none}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--leaf);
+    overflow:hidden; display:flex; flex-direction:column; scroll-snap-align:start;
+    transition:border-radius .5s var(--ease), transform .4s var(--ease), box-shadow .4s;
+  }
+  .card:hover{border-radius:var(--leaf-inv); transform:translateY(-5px); box-shadow:var(--shadow-soft)}
+  .card__media{position:relative; aspect-ratio:1/1; overflow:hidden}
+  .card__media .grad{position:absolute; inset:0}
+  .m1{background:linear-gradient(160deg,#eef1ea,#d3ddc6)}
+  .m2{background:linear-gradient(160deg,#f4efe6,#e5d6bf)}
+  .m3{background:linear-gradient(160deg,#e8ede2,#cdd8bb)}
+  .m4{background:linear-gradient(160deg,#f2ede5,#e3d8c4)}
+  .card__bottle{position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:34%; height:66%; border-radius:16px 16px 6px 6px;
+    background:linear-gradient(180deg,#fff,#f0ece3); box-shadow:var(--shadow-card); border:1px solid rgba(255,255,255,.8)}
+  .card__bottle i{position:absolute; left:16%; right:16%; top:30%; bottom:14%; border-radius:6px; background:linear-gradient(180deg,var(--sage-200),var(--sage)); display:block}
+  .flag{position:absolute; top:12px; left:12px; z-index:2; background:var(--cream); border:1px solid var(--line); border-radius:12px 4px 12px 4px; padding:5px 11px; font-size:.64rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--sage-deep)}
+  /* favorite heart button */
+  .fav{
+    position:absolute; top:8px; right:8px; z-index:3;
+    width:40px; height:40px; padding:0; border:none; cursor:pointer;
+    background:transparent; display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+  }
+  .fav__disc{
+    width:34px; height:34px; border-radius:50%;
+    background:rgba(253,251,247,.92); border:1px solid var(--line);
+    box-shadow:var(--shadow-card); display:grid; place-items:center;
+    color:var(--sage-deep);
+    transition:background .3s, color .3s, border-color .3s, transform .35s var(--ease);
+  }
+  .fav svg{width:18px; height:18px; display:block}
+  .fav:hover .fav__disc{background:#fff; color:var(--sage-hover); transform:scale(1.06)}
+  .fav[aria-pressed="true"] .fav__disc{background:var(--sage); border-color:var(--sage); color:#fff}
+  .fav[aria-pressed="true"] svg{fill:currentColor}
+  .card__body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .card__cat{font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  .card__name{font-family:var(--serif); font-size:1.16rem; font-weight:600; line-height:1.2}
+  .stars{display:flex; align-items:center; gap:6px; color:var(--gold); line-height:1}
+  .stars>span[aria-hidden]{font-size:.94rem; letter-spacing:.06em; line-height:1; display:inline-block}
+  .stars .n{color:var(--muted); font-size:.74rem; margin-left:0; font-family:var(--sans); line-height:1}
+  .card__foot{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:6px}
+  .price{font-family:var(--serif); font-size:1.22rem; font-weight:600}
+  .price s{font-family:var(--sans); font-size:.82rem; color:var(--muted); font-weight:400; margin-right:6px}
+  .add{border:1.5px solid rgba(42,54,44,.24); background:transparent; color:var(--ink); font-family:var(--sans); font-weight:500; font-size:.82rem; padding:10px 15px; border-radius:12px 4px 12px 4px; cursor:pointer; white-space:nowrap; min-height:44px; transition:border-radius .45s var(--ease), background .3s, color .3s, border-color .3s}
+  .add:hover{background:var(--sage); color:#fff; border-color:var(--sage); border-radius:4px 12px 4px 12px}
+
+  /* ---------- Story ---------- */
+  .story{background:var(--sand)}
+  .story-grid{display:grid; gap:28px}
+  .story__visual{position:relative; border-radius:var(--leaf); overflow:hidden; min-height:290px; background:linear-gradient(165deg,#e7ede0,#c2cfb1)}
+  .story__visual svg{position:absolute; inset:0; margin:auto}
+  .story__badge{position:absolute; left:18px; bottom:18px; background:var(--cream); border:1px solid var(--line); border-radius:16px 4px 16px 4px; padding:12px 16px; box-shadow:var(--shadow-card)}
+  .story__badge b{font-family:var(--serif); display:block; font-size:1.4rem; font-weight:600}
+  .story__badge span{font-size:.72rem; color:var(--muted); letter-spacing:.04em}
+  .story h2{font-size:clamp(2rem,6.4vw,2.6rem); margin:14px 0 16px}
+  .story p{color:var(--ink); opacity:.84; margin-bottom:16px; max-width:52ch}
+  .story ul{display:grid; gap:12px; margin:20px 0 26px}
+  .story li{display:flex; gap:12px; align-items:flex-start; font-size:.94rem}
+  .story li svg{flex:none; margin-top:3px; color:var(--sage-deep)}
+  .story li b{font-weight:600}
+
+  /* ---------- Collection band ---------- */
+  .band{background:linear-gradient(160deg,#eef1ea,#dfe6d6); border-radius:var(--leaf); padding:36px 26px; position:relative; overflow:hidden}
+  .band__art{position:absolute; right:-30px; bottom:-40px; opacity:.4; color:var(--sage-deep)}
+  .band .eyebrow{margin-bottom:12px; display:block}
+  .band h3{font-size:clamp(1.8rem,5.6vw,2.3rem); max-width:16ch; margin-bottom:12px; position:relative}
+  .band p{color:var(--muted); max-width:44ch; margin-bottom:24px; position:relative}
+
+  /* ---------- Reviews ---------- */
+  .rev-scroll{display:grid; grid-auto-flow:column; grid-auto-columns:83%; gap:14px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; scrollbar-width:none}
+  .rev-scroll::-webkit-scrollbar{display:none}
+  .rev{background:#fff; border:1px solid var(--line); border-radius:var(--leaf); padding:26px 24px; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px}
+  .rev__stars{color:var(--gold); display:flex; gap:3px}
+  .rev blockquote{margin:0; font-family:var(--serif); font-size:1.1rem; font-style:italic; line-height:1.5; color:var(--ink)}
+  .rev__who{display:flex; align-items:center; gap:12px; margin-top:auto}
+  .rev__ava{width:44px; height:44px; border-radius:50% 42% 50% 42%; background:var(--sage-100); color:var(--sage-deep); display:grid; place-items:center; font-family:var(--serif); font-weight:600; font-size:1.05rem}
+  .rev__who b{font-weight:600; font-size:.9rem; display:block}
+  .rev__who span{font-size:.74rem; color:var(--muted)}
+
+  /* ---------- Perks ---------- */
+  .perks{display:grid; gap:14px}
+  .perk{border:1px solid var(--line); border-radius:var(--leaf); padding:28px 26px; background:#fff; position:relative; overflow:hidden; transition:border-radius .5s var(--ease), transform .4s}
+  .perk:hover{border-radius:var(--leaf-inv); transform:translateY(-3px)}
+  .perk.hi{background:linear-gradient(160deg,#e8ede2,#cdd8bb); border-color:transparent}
+  .perk__ico{width:50px; height:50px; border-radius:16px 4px 16px 4px; background:var(--sage-100); color:var(--sage-deep); display:grid; place-items:center; margin-bottom:16px}
+  .perk.hi .perk__ico{background:rgba(255,255,255,.6)}
+  .perk h3{font-size:1.3rem; margin-bottom:8px}
+  .perk p{font-size:.9rem; color:var(--muted)}
+  .perk .big{font-family:var(--serif); font-size:2.1rem; font-weight:600; color:var(--sage-deep); display:block; margin-bottom:2px; line-height:1}
+
+  /* ---------- Newsletter ---------- */
+  .news{background:var(--ink); color:var(--cream); border-radius:var(--leaf); padding:46px 26px; text-align:center; position:relative; overflow:hidden}
+  .news__art{position:absolute; inset:0; opacity:.14; color:#fff; pointer-events:none}
+  .news .eyebrow{color:var(--sage-200); margin-bottom:14px; display:block; position:relative}
+  .news h2{font-size:clamp(1.9rem,6.4vw,2.5rem); margin-bottom:12px; position:relative}
+  .news p{color:#c3cbb7; max-width:44ch; margin:0 auto 26px; position:relative}
+  .news form{display:flex; flex-direction:column; gap:10px; max-width:460px; margin:0 auto; position:relative}
+  .news input{width:100%; padding:16px 18px; border-radius:14px 4px 14px 4px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#fff; font-family:var(--sans); font-size:.95rem; min-height:54px}
+  .news input::placeholder{color:#a9b19d}
+  .news input:focus{outline:none; border-color:var(--sage-200); background:rgba(255,255,255,.1)}
+  .news input:focus-visible{outline:2.5px solid var(--sage-200); outline-offset:2px}
+  .news small{display:block; color:#8f977f; font-size:.72rem; margin-top:14px; position:relative}
+  .news small a{text-decoration:underline; text-underline-offset:2px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--cream); border-top:1px solid var(--line); padding:48px 0 calc(var(--bar-h) + 48px)}
+  .foot-grid{display:grid; gap:32px}
+  .foot-brand .brand{font-size:1.4rem; margin-bottom:14px}
+  .foot-brand>p{color:var(--muted); font-size:.9rem; max-width:34ch; margin-bottom:18px}
+  .socials{display:flex; gap:10px}
+  .socials a{width:44px; height:44px; border:1px solid var(--line); border-radius:12px 4px 12px 4px; display:grid; place-items:center; color:var(--ink); transition:.3s}
+  .socials a:hover{background:var(--sage); color:#fff; border-color:var(--sage); border-radius:4px 12px 4px 12px}
+  .foot-cols{display:grid; grid-template-columns:1fr 1fr; gap:28px 20px}
+  .foot-col h4{font-family:var(--sans); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:14px}
+  .foot-col a{display:block; font-size:.9rem; color:var(--ink); padding:7px 0; opacity:.85}
+  .foot-col a:hover{color:var(--sage-deep); opacity:1}
+  .foot-bot{border-top:1px solid var(--line); margin-top:36px; padding-top:22px; display:flex; flex-direction:column; gap:12px; font-size:.78rem; color:var(--muted)}
+  .foot-bot .pay{display:flex; gap:6px; flex-wrap:wrap}
+  .foot-bot .pay span{border:1px solid var(--line); border-radius:6px; padding:4px 10px; font-size:.64rem; letter-spacing:.06em; color:var(--muted)}
+
+  /* ---------- Sticky bottom bar (mobile) ---------- */
+  .dock{
+    position:fixed; left:0; right:0; bottom:0; z-index:70;
+    background:rgba(253,251,247,.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line); height:calc(var(--bar-h) + env(safe-area-inset-bottom));
+    padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));
+    display:flex; align-items:center; gap:10px;
+  }
+  .dock__discover{flex:1; height:52px; display:flex; align-items:center; justify-content:center; gap:9px; background:var(--sage); color:#fff; border:none; border-radius:16px 4px 16px 4px; font-family:var(--sans); font-weight:600; font-size:.98rem; cursor:pointer; box-shadow:var(--shadow-card); transition:border-radius .45s var(--ease), background .3s}
+  .dock__discover:hover{background:var(--sage-hover); border-radius:4px 16px 4px 16px}
+  .dock__cart{height:52px; width:52px; flex:none; display:grid; place-items:center; background:#fff; border:1px solid var(--line); border-radius:16px 4px 16px 4px; color:var(--ink); cursor:pointer; position:relative}
+  .dock__cart .badge{position:absolute; top:6px; right:6px; min-width:17px; height:17px; padding:0 4px; background:var(--sage); color:#fff; font-size:.62rem; font-weight:600; border-radius:9px; display:grid; place-items:center; font-family:var(--sans)}
+
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* ======================= RESPONSIVE ======================= */
+  /* --- mobile fine-tuning (<=719px) --- */
+  @media(max-width:719px){
+    .wrap{padding:0 18px}
+    .sec{padding:56px 0}
+    /* card foot: keep price + button on one tidy row, button never crushed */
+    .card__foot{gap:8px}
+    .card__foot .price{font-size:1.16rem; line-height:1.1}
+    .add{padding:10px 14px; font-size:.8rem}
+    /* stat/trust strip: give slightly denser hero text ritm on very small screens */
+    .ritual__cta .btn-lg{padding:15px 26px; font-size:.96rem}
+  }
+  @media(max-width:400px){
+    /* keep the two hero CTAs stacked cleanly instead of crushing side by side */
+    .ritual__cta{flex-direction:column; align-items:stretch}
+    .ritual__cta .btn{width:100%}
+    .ritual__body .eyebrow{letter-spacing:.2em}
+  }
+  @media(min-width:720px){
+    .trust-in{grid-template-columns:repeat(4,1fr)}
+    .cats{grid-template-columns:repeat(4,1fr)}
+    .prod-scroll{grid-auto-columns:unset; grid-auto-flow:unset; grid-template-columns:repeat(2,1fr); overflow:visible}
+    .rev-scroll{grid-auto-columns:unset; grid-auto-flow:unset; grid-template-columns:repeat(2,1fr); overflow:visible}
+    .perks{grid-template-columns:repeat(3,1fr)}
+    .story-grid{grid-template-columns:1fr 1fr; align-items:center}
+    .news form{flex-direction:row}
+    .news input{flex:1}
+    .foot-grid{grid-template-columns:1.3fr 2fr}
+    .foot-cols{grid-template-columns:repeat(3,1fr)}
+    .foot-bot{flex-direction:row; align-items:center; justify-content:space-between}
+  }
+  @media(min-width:1024px){
+    .nav-desk{display:flex}
+    .dock{display:none}
+    .sec{padding:90px 0}
+    footer{padding-bottom:64px}
+    .prod-scroll{grid-template-columns:repeat(4,1fr)}
+    .rev-scroll{grid-template-columns:repeat(3,1fr)}
+
+    .rituals{overflow:visible; scroll-snap-type:none; flex-direction:column}
+    .ritual{flex:none; min-height:auto; scroll-snap-align:none; overflow:visible}
+    .ritual--hero{min-height:min(760px,84vh)}
+    .ritual__inner{max-width:1220px; width:100%; margin:0 auto; padding:72px 20px; display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:center; justify-content:unset}
+    .ritual__count{position:static; margin-bottom:18px; opacity:.55}
+    .ritual__body{max-width:none}
+    .ritual h2{font-size:clamp(2.8rem,4.6vw,4rem)}
+    .ritual__lead{font-size:1.12rem; max-width:42ch}
+    .spot{position:relative; top:auto; right:auto; width:min(72%,340px); margin:0 auto; aspect-ratio:4/5}
+    .scroll-hint{display:none}
+    .ritual-dots{display:none}
+    .desk-ritual-media{position:relative; min-height:440px; display:grid; place-items:center}
+    .r2 .ritual__grad, .r3 .ritual__grad{border-radius:0}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+    .rituals{scroll-snap-type:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<a class="btn visually-hidden" href="#urunler">İçeriğe geç</a>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#" aria-label="Natura Nisa ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21c0-6 3-11 8-13-1 8-4 12-8 13Z" fill="currentColor"/><path d="M12 21c0-5-2.5-9-7-10.5C6 17 9 20 12 21Z" fill="currentColor" opacity=".55"/><path d="M12 21v-9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </span>
+      <span>Natura Nisa<small>botanik bakım</small></span>
+    </a>
+    <nav class="nav-desk" aria-label="Ana menü">
+      <a href="#kategoriler">Bakım</a>
+      <a href="#urunler">Ürünler</a>
+      <a href="#hikaye">Hikâyemiz</a>
+      <a href="#puan">Natura Puan</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" aria-label="Ara"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="Hesabım"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="Sepetim, 2 ürün"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" stroke-linecap="round"/></svg><span class="badge" aria-hidden="true">2</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ RITUAL SCROLLER (HERO) ============ -->
+<section class="rituals" id="rituals" aria-label="Bakım ritüelleri" aria-roledescription="kaydırılabilir vitrin">
+
+  <!-- Ritual 1 -->
+  <article class="ritual ritual--hero r1" aria-label="Ritüel 1: Cilt">
+    <div class="ritual__grad" aria-hidden="true"></div>
+    <div class="ritual__art" aria-hidden="true">
+      <svg viewBox="0 0 375 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+        <g stroke="#7b8f65" stroke-width="1.4" fill="none" opacity=".28" stroke-linecap="round">
+          <path d="M40 640 C 40 500 90 430 150 400"/>
+          <path d="M80 470 q -34 -10 -46 -40"/><path d="M80 470 q -6 -34 16 -56"/>
+          <path d="M110 430 q 34 -12 44 -44"/><path d="M110 430 q -30 -8 -42 -38"/>
+          <path d="M330 60 C 300 140 300 200 340 250"/>
+          <path d="M320 130 q 32 -8 44 -36"/><path d="M330 190 q 30 -6 40 -34"/>
+        </g>
+      </svg>
+    </div>
+    <span class="ritual__count" aria-hidden="true"><b>01</b> — Cilt Ritüeli</span>
+    <div class="ritual__inner">
+      <div class="ritual__body">
+        <span class="eyebrow">Zamansız bakım ritüelleri</span>
+        <h2>Doğadan ilham alan <em>botanik</em> bakım.</h2>
+        <p class="ritual__lead">Özenle seçilmiş botanik içerikler ve zarif dokularla günlük bakım ritüelinizi yeniden yorumlayın.</p>
+        <div class="ritual__cta">
+          <a href="#urunler" class="btn btn-primary btn-lg">Ritüeli keşfet</a>
+          <a href="#hikaye" class="btn btn-ghost">Hikâyemiz</a>
+        </div>
+      </div>
+      <div class="desk-ritual-media">
+        <div class="spot" aria-hidden="true">
+          <div class="spot__bottle"></div>
+          <div class="spot__tag"><span>Nisera</span><b>Nemlendirici Serum</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Kaydır <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </article>
+
+  <!-- Ritual 2 -->
+  <article class="ritual r2" aria-label="Ritüel 2: Vücut">
+    <div class="ritual__grad" aria-hidden="true"></div>
+    <div class="ritual__art" aria-hidden="true">
+      <svg viewBox="0 0 375 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+        <g stroke="#b98f4c" stroke-width="1.3" fill="none" opacity=".3" stroke-linecap="round">
+          <path d="M300 40 C 330 160 320 300 260 380"/>
+          <path d="M292 120 q 34 -10 48 -42"/><path d="M300 200 q 34 -8 46 -40"/><path d="M292 280 q 30 -8 42 -38"/>
+          <circle cx="70" cy="600" r="30"/><circle cx="70" cy="600" r="18" opacity=".6"/>
+          <path d="M70 630 v40"/>
+        </g>
+      </svg>
+    </div>
+    <span class="ritual__count" aria-hidden="true"><b>02</b> — Vücut Ritüeli</span>
+    <div class="ritual__inner">
+      <div class="ritual__body">
+        <span class="eyebrow">Beslenen, dinlenen ten</span>
+        <h2>Doğal yağların <em>zengin</em> dokunuşu.</h2>
+        <p class="ritual__lead">Lavanta ve argan gibi botanik yağlarla hazırlanan formüller; teninizi ipeksi bir örtüyle sarmalar.</p>
+        <div class="ritual__cta">
+          <a href="#kategoriler" class="btn btn-primary btn-lg">Vücut bakımı</a>
+          <a href="#urunler" class="btn btn-ghost">Tümünü gör</a>
+        </div>
+      </div>
+      <div class="desk-ritual-media">
+        <div class="spot" aria-hidden="true">
+          <div class="spot__bottle" style="background:linear-gradient(180deg,#e5d6bf,#c4a46a)"></div>
+          <div class="spot__tag"><span>Lavanta</span><b>Vücut Yağı</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Kaydır <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </article>
+
+  <!-- Ritual 3 -->
+  <article class="ritual r3" aria-label="Ritüel 3: Saç">
+    <div class="ritual__grad" aria-hidden="true"></div>
+    <div class="ritual__art" aria-hidden="true">
+      <svg viewBox="0 0 375 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+        <g stroke="#eef1ea" stroke-width="1.4" fill="none" opacity=".4" stroke-linecap="round">
+          <path d="M60 40 C 30 160 40 320 110 400"/>
+          <path d="M56 130 q -32 -8 -44 -38"/><path d="M64 210 q -30 -6 -42 -36"/><path d="M78 300 q -28 -8 -40 -36"/>
+          <path d="M330 660 C 340 540 320 440 260 400"/>
+          <path d="M320 560 q 30 -8 42 -36"/>
+        </g>
+      </svg>
+    </div>
+    <span class="ritual__count" aria-hidden="true"><b>03</b> — Saç Ritüeli</span>
+    <div class="ritual__inner">
+      <div class="ritual__body">
+        <span class="eyebrow">Kökten uca canlanma</span>
+        <h2>Saçlarınıza <em>botanik</em> bir nefes.</h2>
+        <p class="ritual__lead">Argan ve kantaron özleriyle hazırlanan bakım; parlaklığı ve dokuyu doğal ritmine kavuşturur.</p>
+        <div class="ritual__cta">
+          <a href="#urunler" class="btn btn-cream btn-lg">Saç bakımı</a>
+          <a href="#puan" class="btn btn-ghost" style="border-color:rgba(255,255,255,.45);color:#eef1ea">Natura Puan</a>
+        </div>
+      </div>
+      <div class="desk-ritual-media">
+        <div class="spot" aria-hidden="true">
+          <div class="spot__bottle" style="background:linear-gradient(180deg,#dfe6d6,#7b8f65)"></div>
+          <div class="spot__tag"><span>Argan</span><b>Saç Serumu</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Başa dön <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </article>
+</section>
+
+<div class="ritual-dots" role="tablist" aria-label="Ritüel seçimi">
+  <button type="button" class="on" aria-label="Ritüel 1: Cilt" data-i="0"></button>
+  <button type="button" aria-label="Ritüel 2: Vücut" data-i="1"></button>
+  <button type="button" aria-label="Ritüel 3: Saç" data-i="2"></button>
+</div>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust" aria-label="Güvence">
+  <div class="wrap trust-in">
+    <div class="trust-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21c0-6 3-11 8-13-1 8-4 12-8 13Z" stroke-linejoin="round"/><path d="M12 21v-9" stroke-linecap="round"/></svg>
+      <div><b>Doğadan ilham alan</b><span>Botanik formüller</span></div>
+    </div>
+    <div class="trust-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 4c-1 3-1 5 0 8m6-8c1 3 1 5 0 8" opacity=".7"/></svg>
+      <div><b>Cruelty-Free</b><span>Etik ve güvenilir üretim</span></div>
+    </div>
+    <div class="trust-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h13v8H3zM16 10h4l1 3v2h-5z" stroke-linejoin="round"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      <div><b>₺3000 üzeri ücretsiz</b><span>Kargo bizden</span></div>
+    </div>
+    <div class="trust-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3c2.5 2 4 4.5 4 7a4 4 0 0 1-8 0c0-2.5 1.5-5 4-7Z" stroke-linejoin="round"/><path d="M12 21v-4" stroke-linecap="round"/></svg>
+      <div><b>%3 Natura Puan</b><span>Üyelere özel</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="sec" id="kategoriler">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Bakım kategorileri</span>
+      <h2>Ritüelinizi seçin</h2>
+      <p>Özenle seçilmiş botanik içeriklerle hazırlanan dört bakım dünyası.</p>
+    </div>
+    <div class="cats">
+      <a href="#urunler" class="cat c1">
+        <div class="cat__art" aria-hidden="true"><svg width="80" height="80" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M30 52c0-14 7-25 18-30-2 18-9 27-18 30Z"/><path d="M30 52c0-11-5-20-15-23 2 14 7 21 15 23Z" opacity=".6"/></svg></div>
+        <div><h3>Cilt Bakımı</h3><span>Serum, nemlendirici, tonik</span></div>
+        <span class="cat__go">Keşfet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#urunler" class="cat c2">
+        <div class="cat__art" aria-hidden="true"><svg width="80" height="80" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="30" cy="24" r="14"/><path d="M30 38v14M22 46h16" stroke-linecap="round"/></svg></div>
+        <div><h3>Vücut Bakımı</h3><span>Yağlar, kremler, sabunlar</span></div>
+        <span class="cat__go">Keşfet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#urunler" class="cat c3">
+        <div class="cat__art" aria-hidden="true"><svg width="80" height="80" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 10c-4 14-4 26 12 40M30 12c0 16 0 28 0 38M42 10c4 14 4 26-12 40" stroke-linecap="round"/></svg></div>
+        <div><h3>Saç Bakımı</h3><span>Serum, maske, bakım yağı</span></div>
+        <span class="cat__go">Keşfet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#urunler" class="cat c4">
+        <div class="cat__art" aria-hidden="true"><svg width="80" height="80" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M30 8c6 8 6 16 0 22-6-6-6-14 0-22Z"/><path d="M30 30v20M20 40c4 4 6 6 10 6s6-2 10-6" stroke-linecap="round"/></svg></div>
+        <div><h3>Aromaterapi</h3><span>Uçucu yağlar, ritüel setleri</span></div>
+        <span class="cat__go">Keşfet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="sec" id="urunler" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head flush">
+      <div>
+        <span class="eyebrow">Öne çıkanlar</span>
+        <h2>Ritüelin favorileri</h2>
+      </div>
+      <a href="#" class="btn btn-ghost">Tüm ürünler</a>
+    </div>
+    <div class="prod-scroll">
+
+      <article class="card">
+        <div class="card__media"><div class="grad m1"></div>
+          <span class="flag">Çok satan</span>
+          <button class="fav" type="button" aria-pressed="false" aria-label="Nisera Nemlendirici Serum ürününü favorilere ekle">
+            <span class="fav__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20.3 4.6 12.9a4.4 4.4 0 0 1 6.2-6.2l1.2 1.2 1.2-1.2a4.4 4.4 0 0 1 6.2 6.2L12 20.3Z" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="card__bottle" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="card__body">
+          <span class="card__cat">Cilt Bakımı</span>
+          <h3 class="card__name">Nisera Nemlendirici Serum</h3>
+          <div class="stars"><span aria-hidden="true">★★★★★</span><span class="n">4.9 · 218 değerlendirme</span></div>
+          <div class="card__foot">
+            <div class="price">₺349,00</div>
+            <button class="add" type="button">Sepete ekle</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media"><div class="grad m2"></div>
+          <span class="flag">Yeni</span>
+          <button class="fav" type="button" aria-pressed="false" aria-label="Kolajen Bakım Kremi ürününü favorilere ekle">
+            <span class="fav__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20.3 4.6 12.9a4.4 4.4 0 0 1 6.2-6.2l1.2 1.2 1.2-1.2a4.4 4.4 0 0 1 6.2 6.2L12 20.3Z" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="card__bottle" aria-hidden="true"><i style="background:linear-gradient(180deg,#e5d6bf,#c4a46a)"></i></div>
+        </div>
+        <div class="card__body">
+          <span class="card__cat">Cilt Bakımı</span>
+          <h3 class="card__name">Kolajen Bakım Kremi</h3>
+          <div class="stars"><span aria-hidden="true">★★★★★</span><span class="n">4.8 · 156 değerlendirme</span></div>
+          <div class="card__foot">
+            <div class="price"><s>₺529,00</s>₺449,00</div>
+            <button class="add" type="button">Sepete ekle</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media"><div class="grad m3"></div>
+          <button class="fav" type="button" aria-pressed="false" aria-label="Kantaron Yağı ürününü favorilere ekle">
+            <span class="fav__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20.3 4.6 12.9a4.4 4.4 0 0 1 6.2-6.2l1.2 1.2 1.2-1.2a4.4 4.4 0 0 1 6.2 6.2L12 20.3Z" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="card__bottle" aria-hidden="true"><i style="background:linear-gradient(180deg,#dfe6d6,#7b8f65)"></i></div>
+        </div>
+        <div class="card__body">
+          <span class="card__cat">Aromaterapi</span>
+          <h3 class="card__name">Kantaron Yağı</h3>
+          <div class="stars"><span aria-hidden="true">★★★★★</span><span class="n">5.0 · 94 değerlendirme</span></div>
+          <div class="card__foot">
+            <div class="price">₺219,00</div>
+            <button class="add" type="button">Sepete ekle</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__media"><div class="grad m4"></div>
+          <button class="fav" type="button" aria-pressed="false" aria-label="Argan Saç Serumu ürününü favorilere ekle">
+            <span class="fav__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20.3 4.6 12.9a4.4 4.4 0 0 1 6.2-6.2l1.2 1.2 1.2-1.2a4.4 4.4 0 0 1 6.2 6.2L12 20.3Z" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          </button>
+          <div class="card__bottle" aria-hidden="true"><i style="background:linear-gradient(180deg,#efe6d3,#c4a46a)"></i></div>
+        </div>
+        <div class="card__body">
+          <span class="card__cat">Saç Bakımı</span>
+          <h3 class="card__name">Argan Saç Serumu</h3>
+          <div class="stars"><span aria-hidden="true">★★★★★</span><span class="n">4.7 · 132 değerlendirme</span></div>
+          <div class="card__foot">
+            <div class="price">₺389,00</div>
+            <button class="add" type="button">Sepete ekle</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="sec story" id="hikaye">
+  <div class="wrap story-grid">
+    <div class="story__visual" aria-hidden="true">
+      <svg width="180" height="220" viewBox="0 0 180 220" fill="none" stroke="#3a4a38" stroke-width="1.5">
+        <path d="M90 200c0-70 26-110 70-130-8 74-38 112-70 130Z" fill="#7b8f65" fill-opacity=".18"/>
+        <path d="M90 200c0-56-22-92-58-108 6 60 30 92 58 108Z" fill="#7b8f65" fill-opacity=".12"/>
+        <path d="M90 200V80" stroke-linecap="round"/>
+        <path d="M112 120q26-8 36-32M96 150q26-8 36-32M70 130q-24-8-34-30" stroke-linecap="round"/>
+      </svg>
+      <div class="story__badge"><b>2018</b><span>İlk ritüelden bu yana</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Marka felsefemiz</span>
+      <h2>Doğanın sadeliği, özenin zarafeti.</h2>
+      <p>Natura Nisa, doğadan ilham alan formülleriyle bakımı sakin bir ritüele dönüştürür. Her ürün, özenle seçilmiş botanik içeriklerle hazırlanır ve laboratuvar testleri tamamlanarak sunulur.</p>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Özenle seçilmiş içerikler</b> — doğadan ilham alan, dengelenmiş formüller.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Etik ve güvenilir üretim</b> — Cruelty-Free ilkesiyle, sorumlu tedarik.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Zamansız bakım ritüelleri</b> — sade, tekrarlanabilir, huzur veren adımlar.</span></li>
+      </ul>
+      <a href="#" class="btn btn-primary">Hikâyemizi okuyun</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION BAND ============ -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="band">
+      <div class="band__art" aria-hidden="true"><svg width="220" height="220" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M60 110c0-40 15-64 40-76-5 42-22 64-40 76Z"/><path d="M60 110c0-32-13-52-34-62 4 34 17 52 34 62Z" opacity=".6"/><path d="M60 110V50"/></svg></div>
+      <span class="eyebrow">Yeni gelenler</span>
+      <h3>Sonbahar botanik koleksiyonu</h3>
+      <p>Gül suyu tonik, çörekotu doğal sabun ve mevsimin en sevilen ritüel setleri şimdi vitrinde.</p>
+      <a href="#urunler" class="btn btn-primary btn-lg">Koleksiyonu keşfet</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec" id="yorumlar">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Müşteri yorumları</span>
+      <h2>Ritüeli yaşayanlar</h2>
+    </div>
+    <div class="rev-scroll">
+      <article class="rev">
+        <div class="rev__stars" aria-label="5 üzerinden 5 yıldız"><span aria-hidden="true">★★★★★</span></div>
+        <blockquote>“Nisera Serum sabah ritüelimin vazgeçilmezi oldu. Dokusu hafif, kokusu çok zarif.”</blockquote>
+        <div class="rev__who"><span class="rev__ava" aria-hidden="true">E</span><div><b>Elif A.</b><span>İstanbul · Doğrulanmış alışveriş</span></div></div>
+      </article>
+      <article class="rev">
+        <div class="rev__stars" aria-label="5 üzerinden 5 yıldız"><span aria-hidden="true">★★★★★</span></div>
+        <blockquote>“Lavanta Vücut Yağı akşam ritüelime huzur kattı. Ambalajı da tam bir hediye gibi.”</blockquote>
+        <div class="rev__who"><span class="rev__ava" aria-hidden="true">M</span><div><b>Merve K.</b><span>İzmir · Doğrulanmış alışveriş</span></div></div>
+      </article>
+      <article class="rev">
+        <div class="rev__stars" aria-label="5 üzerinden 5 yıldız"><span aria-hidden="true">★★★★★</span></div>
+        <blockquote>“Argan Saç Serumu ile saçlarım gözle görülür şekilde daha parlak. Kesinlikle tavsiye ederim.”</blockquote>
+        <div class="rev__who"><span class="rev__ava" aria-hidden="true">Z</span><div><b>Zeynep T.</b><span>Ankara · Doğrulanmış alışveriş</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERKS ============ -->
+<section class="sec" id="puan" style="padding-top:0">
+  <div class="wrap">
+    <div class="perks">
+      <div class="perk hi">
+        <div class="perk__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2.5 2 4 4.5 4 7a4 4 0 0 1-8 0c0-2.5 1.5-5 4-7Z" stroke-linejoin="round"/><path d="M12 21v-4" stroke-linecap="round"/></svg></div>
+        <span class="big">%3</span>
+        <h3>Natura Puan</h3>
+        <p>Üyelerimiz her alışverişte %3 Natura Puan kazanır; puanını bir sonraki ritüelinde kullanır.</p>
+      </div>
+      <div class="perk">
+        <div class="perk__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3zM16 10h4l1 3v2h-5z" stroke-linejoin="round"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+        <span class="big">₺3000</span>
+        <h3>Ücretsiz kargo</h3>
+        <p>₺3000 ve üzeri tüm siparişlerinizde kargo Natura Nisa'dan. Özenle paketlenip kapınıza gelir.</p>
+      </div>
+      <div class="perk">
+        <div class="perk__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="big">Güvenli</span>
+        <h3>Güvenli alışveriş</h3>
+        <p>Laboratuvar testleri tamamlanmış ürünler, güvenli ödeme altyapısı ve şeffaf içerik listeleri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="sec" id="bulten">
+  <div class="wrap">
+    <div class="news">
+      <div class="news__art" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M60 240c0-70 30-110 90-130-8 70-40 108-90 130Z"/>
+          <path d="M740 20c0 70-30 110-90 130 8-70 40-108 90-130Z"/>
+          <path d="M400 30q20 60 0 120M400 30q-20 60 0 120" opacity=".7"/>
+        </svg>
+      </div>
+      <span class="eyebrow">Bülten</span>
+      <h2>Ritüelin bir parçası olun</h2>
+      <p>Yeni gelenler, ritüel önerileri ve üyelere özel fırsatlar için bültenimize katılın.</p>
+      <form onsubmit="return false">
+        <label for="np-email" class="visually-hidden">E-posta adresiniz</label>
+        <input id="np-email" name="email" type="email" placeholder="E-posta adresiniz" autocomplete="email" required>
+        <button type="submit" class="btn btn-cream btn-lg" style="white-space:nowrap">Katıl</button>
+      </form>
+      <small>Kaydolarak <a href="#">Gizlilik Politikası'nı</a> kabul edersiniz. Dilediğiniz zaman ayrılabilirsiniz.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21c0-6 3-11 8-13-1 8-4 12-8 13Z" fill="currentColor"/><path d="M12 21c0-5-2.5-9-7-10.5C6 17 9 20 12 21Z" fill="currentColor" opacity=".55"/></svg>
+        </span>
+        <span>Natura Nisa</span>
+      </div>
+      <p>Doğadan ilham alan botanik bakım ritüelleri.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a8 8 0 0 0-3 15.4c-.1-1 0-2.3.2-3.3l1-4.2s-.3-.5-.3-1.3c0-1.2.7-2.1 1.6-2.1.7 0 1.1.6 1.1 1.3 0 .8-.5 2-.8 3.1-.2.9.5 1.6 1.4 1.6 1.7 0 2.8-2.1 2.8-4.6 0-1.9-1.3-3.3-3.6-3.3a4 4 0 0 0-4.2 4c0 .8.2 1.3.6 1.8.2.2.2.3.1.5l-.2.8c0 .3-.2.4-.5.2-1.2-.5-1.8-2-1.8-3.5 0-2.6 2.2-5.7 6.5-5.7 3.5 0 5.7 2.5 5.7 5.2 0 3.5-2 6.2-4.9 6.2-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.8-.7 1.6-1 2.2A8 8 0 1 0 12 3Z"/></svg></a>
+        <a href="#" aria-label="E-posta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+    <nav class="foot-cols" aria-label="Alt menü">
+      <div class="foot-col">
+        <h4>Alışveriş</h4>
+        <a href="#">Cilt Bakımı</a>
+        <a href="#">Vücut Bakımı</a>
+        <a href="#">Saç Bakımı</a>
+        <a href="#">Aromaterapi</a>
+        <a href="#">Yeni gelenler</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kurumsal</h4>
+        <a href="#">Hikâyemiz</a>
+        <a href="#">İçerik felsefemiz</a>
+        <a href="#">Natura Puan</a>
+        <a href="#">İletişim</a>
+      </div>
+      <div class="foot-col">
+        <h4>Yardım</h4>
+        <a href="#">Sipariş & kargo</a>
+        <a href="#">Sıkça sorulanlar</a>
+        <a href="#">Gizlilik politikası</a>
+        <a href="#">Mesafeli satış sözleşmesi</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap">
+    <div class="foot-bot">
+      <span>© 2026 Natura Nisa. Tüm hakları saklıdır.</span>
+      <div class="pay"><span>Kredi Kartı</span><span>Havale/EFT</span><span>Kapıda Ödeme</span></div>
+    </div>
+  </div>
+</footer>
+</main>
+
+<!-- ============ STICKY DOCK (mobile) ============ -->
+<nav class="dock" aria-label="Hızlı erişim">
+  <button class="dock__discover" type="button" data-scroll="kategoriler">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3" stroke-linecap="round"/></svg>
+    Keşfet
+  </button>
+  <button class="dock__cart" type="button" aria-label="Sepetim, 2 ürün">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" stroke-linecap="round"/></svg>
+    <span class="badge" aria-hidden="true">2</span>
+  </button>
+</nav>
+
+<script>
+  (function(){
+    var scroller=document.getElementById('rituals');
+    var dots=Array.prototype.slice.call(document.querySelectorAll('.ritual-dots button'));
+    var panels=scroller?Array.prototype.slice.call(scroller.querySelectorAll('.ritual')):[];
+
+    if(scroller&&dots.length){
+      var t;
+      scroller.addEventListener('scroll',function(){
+        window.clearTimeout(t);
+        t=window.setTimeout(function(){
+          var i=Math.round(scroller.scrollLeft/scroller.clientWidth);
+          dots.forEach(function(d,n){d.classList.toggle('on',n===i);});
+        },60);
+      },{passive:true});
+      dots.forEach(function(d){
+        d.addEventListener('click',function(){
+          var i=parseInt(d.getAttribute('data-i'),10)||0;
+          if(panels[i]) scroller.scrollTo({left:i*scroller.clientWidth,behavior:'smooth'});
+        });
+      });
+    }
+
+    var disc=document.querySelector('.dock__discover');
+    if(disc){disc.addEventListener('click',function(){
+      var el=document.getElementById(disc.getAttribute('data-scroll'));
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    });}
+
+    Array.prototype.forEach.call(document.querySelectorAll('.fav'),function(btn){
+      btn.addEventListener('click',function(){
+        var on=btn.getAttribute('aria-pressed')==='true';
+        btn.setAttribute('aria-pressed', on?'false':'true');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
